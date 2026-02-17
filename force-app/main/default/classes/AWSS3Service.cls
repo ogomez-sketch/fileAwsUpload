@@ -1,7 +1,6 @@
 // AWSS3Service.cls
 public with sharing class AWSS3Service {
     // Nombre API del Named Credential configurado en Salesforce.
-    // ¡IMPORTANTE! Ajusta esto al nombre API de tu Named Credential (ej. 'callout:AWS_S3_Credentials')
     private static final String NAMED_CREDENTIAL_NAME = 'callout:AWS_S3_Credentials'; 
     /**
      * @description Sube un archivo (como cadena Base64) a un bucket de AWS S3.
@@ -82,8 +81,4 @@ public with sharing class AWSS3Service {
             throw new AuraHandledException('An unexpected error occurred: ' + e.getMessage());
         }
     }
-    // El método deleteFileFromS3 no necesita cambios si no lo vas a usar desde LWC,
-    // pero si lo haces, también deberías marcarlo con @AuraEnabled y usar AuraHandledException.
-    // @AuraEnabled
-    // public static String deleteFileFromS3(String fileName, String folderPath) { ... }
 }
